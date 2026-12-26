@@ -48,6 +48,9 @@ GlickoCompetitor: Ada > Grace > Linus
 records each bout, and returns the leaderboard best-first. Change
 `base_competitor` to compare another model with the same application code.
 
+To see pairwise ranking in use, try [ListDuel](https://listduel.com), a site by the
+same author that ranks lists with Elo ratings from people's picks between two choices.
+
 ## Choose your task
 
 | I want to... | Start with |
