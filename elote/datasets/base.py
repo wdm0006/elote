@@ -11,6 +11,9 @@ from typing import TYPE_CHECKING, List, Tuple, Dict, Any, Optional, Sequence, Se
 import datetime
 import numpy as np
 import gc
+import os
+import stat
+import tempfile
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -58,6 +61,21 @@ class DataSplit:
         train_df = pd.DataFrame(self.train, columns=columns)
         test_df = pd.DataFrame(self.test, columns=columns)
         return train_df, test_df
+
+
+def default_cache_dir(name: str) -> str:
+    """Return a dataset's directory inside this user's private folder in the temporary directory.
+
+    Raises:
+        RuntimeError: If the folder already exists and other users could have put files in it.
+    """
+    uid = os.getuid() if hasattr(os, "getuid") else None
+    root = os.path.join(tempfile.gettempdir(), "elote_datasets" if uid is None else f"elote_datasets_{uid}")
+    os.makedirs(root, mode=0o700, exist_ok=True)
+    info = os.lstat(root)
+    if uid is not None and (not stat.S_ISDIR(info.st_mode) or info.st_uid != uid or info.st_mode & 0o022):
+        raise RuntimeError(f"{root} is not private to this user; pass cache_dir to choose another directory")
+    return os.path.join(root, name)
 
 
 class BaseDataset(abc.ABC):

@@ -6,11 +6,10 @@ This module provides a dataset of college football games for testing and evaluat
 
 import os
 import datetime
-import tempfile
 import pandas as pd
 from typing import List, Tuple, Dict, Any, Optional
 
-from elote.datasets.base import BaseDataset
+from elote.datasets.base import BaseDataset, default_cache_dir
 from elote.logging import logger
 
 # Bumped whenever the cached CSV's schema or the meaning of its columns changes, so an
@@ -46,7 +45,7 @@ class CollegeFootballDataset(BaseDataset):
         self.end_year = end_year
 
         if self.cache_dir is None:
-            self.cache_dir = os.path.join(tempfile.gettempdir(), "elote_datasets", "college_football")
+            self.cache_dir = default_cache_dir("college_football")
 
         # Create cache directory if it doesn't exist
         os.makedirs(self.cache_dir, exist_ok=True)
