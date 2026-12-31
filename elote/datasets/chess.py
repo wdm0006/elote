@@ -6,7 +6,6 @@ This module provides a dataset of chess games for testing and evaluating differe
 
 import os
 import datetime
-import tempfile
 import requests
 from typing import List, Tuple, Dict, Any, Optional, TYPE_CHECKING
 
@@ -29,7 +28,7 @@ except ImportError as e:
         "Install it with: pip install pyzstd"
     ) from e
 
-from elote.datasets.base import BaseDataset
+from elote.datasets.base import BaseDataset, default_cache_dir
 
 
 class ChessDataset(BaseDataset):
@@ -56,7 +55,7 @@ class ChessDataset(BaseDataset):
         self.month = month
 
         if self.cache_dir is None:
-            self.cache_dir = os.path.join(tempfile.gettempdir(), "elote_datasets", "chess")
+            self.cache_dir = default_cache_dir("chess")
 
         # Create cache directory if it doesn't exist
         os.makedirs(self.cache_dir, exist_ok=True)
